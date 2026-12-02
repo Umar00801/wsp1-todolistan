@@ -1,12 +1,16 @@
 <h1>Mina todos</h1>
 
-<p><a href="/todos/new">Ny todo</a></p>
+<p><a href="/todos/new" class="new-button">Ny todo</a></p>
 
 <div class="cards">
   <% @todos.each do |todo| %>
     <div class="card <%= 'done' if todo['completed'] == 1 %>">
       <h2><a href="/todos/<%= todo['id'] %>"><%= todo['name'] %></a></h2>
       <p><%= todo['description'] %></p>
+
+      <form action="/todos/<%= todo['id'] %>/delete" method="post"> 
+        <button type="submit">Ta bort</button> 
+      </form>
     </div>
   <% end %>
 </div>

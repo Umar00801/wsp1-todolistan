@@ -41,4 +41,8 @@ class App < Sinatra::Base
       erb(:'todos/show')
     end
 
+        post '/todos/:id/delete' do
+      db.execute('DELETE FROM todos WHERE id = ?', [params['id']])
+      redirect('/todos')
+    end
 end
