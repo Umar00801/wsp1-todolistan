@@ -1,9 +1,11 @@
 <h1>Mina todos</h1>
 
+<p><a href="/todos/new">Ny todo</a></p>
+
 <div class="cards">
   <% @todos.each do |todo| %>
     <div class="card <%= 'done' if todo['completed'] == 1 %>">
-      <h2><%= todo['name'] %></h2>
+      <h2><a href="/todos/<%= todo['id'] %>"><%= todo['name'] %></a></h2>
       <p><%= todo['description'] %></p>
     </div>
   <% end %>
