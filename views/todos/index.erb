@@ -8,6 +8,7 @@
       <h2><a href="/todos/<%= todo['id'] %>"><%= todo['name'] %></a></h2>
       <p><%= todo['description'] %></p>
 
+      <a href="/todos/<%= todo['id'] %>/edit">Ändra</a>
       <form action="/todos/<%= todo['id'] %>/delete" method="post"> 
         <button type="submit">Ta bort</button> 
       </form>
